@@ -13,12 +13,12 @@ func _ready() -> void:
 	player = CharacterBody2D.new()
 	player.set_script(PLAYER_SCRIPT)
 	player.position = Vector2(260, 500)
+	player.camera_enabled = true
 	add_child(player)
 	titan = CharacterBody2D.new()
 	titan.set_script(TITAN_SCRIPT)
 	titan.position = Vector2(900, 470)
 	add_child(titan)
-	player.camera_enabled = true
 
 func _build_world() -> void:
 	queue_redraw()
