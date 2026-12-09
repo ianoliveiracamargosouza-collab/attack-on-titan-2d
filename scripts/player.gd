@@ -20,6 +20,7 @@ var control := 1
 var instinct := 1
 
 func _ready() -> void:
+	add_to_group("player")
 	collision_layer = 1
 	collision_mask = 1
 	var shape := CollisionShape2D.new()
