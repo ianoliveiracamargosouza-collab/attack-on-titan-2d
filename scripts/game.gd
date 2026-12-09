@@ -10,6 +10,7 @@ var message := "RECRUTA — sobreviva e alcance a nuca do Tita."
 
 func _ready() -> void:
 	_build_world()
+	_create_floor()
 	player = CharacterBody2D.new()
 	player.set_script(PLAYER_SCRIPT)
 	player.position = Vector2(260, 500)
@@ -58,3 +59,13 @@ func report_hit(part: String) -> void:
 			titan.queue_free()
 	else:
 		message = "Voce atingiu: " + part + ". Mire na nuca!"
+
+func _create_floor() -> void:
+	var floor_body := StaticBody2D.new()
+	floor_body.position = Vector2(1000, 640)
+	var floor_shape := CollisionShape2D.new()
+	var rectangle := RectangleShape2D.new()
+	rectangle.size = Vector2(6000, 100)
+	floor_shape.shape = rectangle
+	floor_body.add_child(floor_shape)
+	add_child(floor_body)
